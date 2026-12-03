@@ -6,7 +6,10 @@ export default function Footer() {
   return (
     <footer>
       <p className="footerText">© Adam Englund 2019–{new Date().getFullYear()}</p>
-      <p className="footerNote">{t({ en: 'Visits are counted anonymously, without cookies.', sv: 'Besök räknas anonymt, utan kakor.' })}</p>
+      <p className="footerNote">
+        {t({ en: 'Visits are counted anonymously, without cookies.', sv: 'Besök räknas anonymt, utan kakor.' })}{' '}
+        <a href="https://github.com/godvig/godvig.github.io">{t({ en: 'Source code on GitHub', sv: 'Källkoden på GitHub' })}</a>
+      </p>
     </footer>
   );
 }

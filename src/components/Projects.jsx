@@ -5,15 +5,14 @@ import { useT } from '../i18n.jsx';
 // code: link to the source on GitHub
 const projects = [
   {
-    name: 'Market Screener',
-    app: 'https://screener.godvig.com/',
-    code: 'https://github.com/godvig/market-screener',
-    img: 'screener',
+    name: 'Jobbpulsen',
+    app: 'https://jobbpulsen.se/',
+    img: 'jobbpulsen',
     text: {
-      en: 'Watchlists with scorecards, traffic lights and candlestick charts, pulling data from free market-data APIs. The online demo runs on made-up prices; the real version runs locally with live data.',
-      sv: 'Bevakningslistor med poängkort, trafikljus och candlestick-grafer, med data från gratis börs-API:er. Demon på nätet går på påhittade kurser; den riktiga versionen körs lokalt med livedata.',
+      en: 'Counts every vacancy in the Swedish Public Employment Service and keeps the numbers day by day, so you can see what the job board does not show: where jobs are growing and shrinking, per municipality and field. Runs on open data, updated every day.',
+      sv: 'Räknar alla lediga jobb i Arbetsförmedlingens Platsbanken och sparar siffrorna dag för dag. Så syns det Platsbanken inte visar: var jobben blir fler och färre, per kommun och yrkesområde. Bygger på öppna data och uppdateras varje dag.',
     },
-    status: 'Demo',
+    status: 'Live',
   },
   {
     name: 'Shadowbook',
@@ -38,24 +37,15 @@ const projects = [
     status: 'Live',
   },
   {
-    name: { en: 'Hoard: size on disk for SteamOS', sv: 'Hoard: spelstorlek för SteamOS' },
-    code: 'https://github.com/godvig/decky-hoard',
-    img: 'hoard',
+    name: 'Market Screener',
+    app: 'https://screener.godvig.com/',
+    code: 'https://github.com/godvig/market-screener',
+    img: 'screener',
     text: {
-      en: 'A Decky Loader plugin that shows how much space each game really takes, mods and non-Steam games included, right on the game page in Gaming Mode.',
-      sv: 'Ett Decky Loader-plugin som visar hur mycket plats varje spel verkligen tar, moddar och spel utanför Steam inräknade, direkt på spelsidan i Gaming Mode.',
+      en: 'Watchlists with scorecards, traffic lights and candlestick charts, pulling data from free market-data APIs. The online demo runs on made-up prices; the real version runs locally with live data.',
+      sv: 'Bevakningslistor med poängkort, trafikljus och candlestick-grafer, med data från gratis börs-API:er. Demon på nätet går på påhittade kurser; den riktiga versionen körs lokalt med livedata.',
     },
-    status: 'Beta',
-  },
-  {
-    name: { en: 'This website', sv: 'Den här sidan' },
-    code: 'https://github.com/godvig/godvig.github.io',
-    img: 'website',
-    text: {
-      en: 'Built in 2019 to learn React, rebuilt in 2026 with Vite and an interactive map.',
-      sv: 'Byggd 2019 för att lära mig React, ombyggd 2026 med Vite och en interaktiv karta.',
-    },
-    status: 'Live',
+    status: 'Demo',
   },
 ];
 
@@ -66,7 +56,7 @@ export default function Projects() {
       <h2 className="page-header">{t({ en: 'Projects', sv: 'Projekt' })}</h2>
       <div className="project-grid">
         {projects.map(p => (
-          <article key={p.code || p.name.en} className="project">
+          <article key={p.app || p.code} className="project">
             {p.img && (
               <a className="project-shot" href={p.app || p.code} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
                 <img src={`/img/projects/${p.img}.webp`} alt="" width="800" height="500" loading="lazy" />
