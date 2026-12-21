@@ -18,6 +18,7 @@ const featured = [
   {
     name: 'Vad blir kvar',
     app: 'https://vadblirkvar.se/',
+    img: 'vadblirkvar',
     text: {
       en: 'Calculators for Swedish sole traders: what is left after tax and fees. Every row shows its formula, inputs and source, and the calculation engine is checked line by line against the Swedish Tax Agency\u2019s own service.',
       sv: 'Kalkylatorer för svenska enskilda firmor: vad blir kvar efter skatt och avgifter. Varje rad visar formel, insatta siffror och källa, och räknemotorn är kontrollerad rad för rad mot Skatteverkets egen tjänst.',
