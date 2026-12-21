@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 const read = p => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
 const checks = {
   'index.html': ['<html lang="en">', 'hreflang="sv"', 'rel="canonical" href="https://adamenglund.eu/"', "I&#x27;m Adam Englund", 'Market Screener', 'Selected writing'],
+  'projects/jobbpulsen/index.html': ['<html lang="en">', 'rel="canonical" href="https://adamenglund.eu/projects/jobbpulsen/"', 'hreflang="sv" href="https://adamenglund.eu/sv/projects/jobbpulsen/"', 'data-page="case"', 'An outage taught me what not to store'],
+  'sv/projects/jobbpulsen/index.html': ['<html lang="sv">', 'rel="canonical" href="https://adamenglund.eu/sv/projects/jobbpulsen/"', 'hreflang="en"', 'data-page="case"', 'Ett driftstopp lärde mig vad jag inte ska spara'],
   'sv/index.html': ['<html lang="sv">', 'hreflang="en"', 'rel="canonical" href="https://adamenglund.eu/sv/"', 'Jag heter Adam Englund', 'Civilingenjör', 'Rapporter och uppsatser'],
 };
 for (const [file, needles] of Object.entries(checks)) {

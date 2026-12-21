@@ -1,5 +1,6 @@
 import React from 'react';
-import { useT } from '../i18n.jsx';
+import { useT, useLang } from '../i18n.jsx';
+import { casePath } from './CaseStudy.jsx';
 
 // app:  link to the running app (opens it for the visitor)
 // code: link to the source on GitHub
@@ -8,6 +9,7 @@ const featured = [
   {
     name: 'Jobbpulsen',
     app: 'https://jobbpulsen.se/',
+    study: 'jobbpulsen',
     img: 'jobbpulsen',
     text: {
       en: 'Counts every job ad in Platsbanken, the Swedish Public Employment Service\u2019s job board, each day and keeps the history. See where jobs are growing or shrinking, per municipality and occupation, on an election-style map.',
@@ -71,7 +73,7 @@ const more = [
   },
 ];
 
-function Card({ p, t }) {
+function Card({ p, t, lang }) {
   return (
     <article className="project">
       {p.img && (
@@ -81,9 +83,10 @@ function Card({ p, t }) {
       )}
       <h3>{p.app ? <a href={p.app}>{t(p.name)}</a> : t(p.name)}</h3>
       <p>{t(p.text)}</p>
-      {(p.app || p.code) && (
+      {(p.app || p.code || p.study) && (
         <p className="project-links">
           {p.app && <a className="open-app" href={p.app} target="_blank" rel="noopener noreferrer">{t({ en: 'Open the app', sv: 'Öppna appen' })}</a>}
+          {p.study && <a href={casePath(p.study, lang)}>{t({ en: 'Case study', sv: 'Fallstudie' })}</a>}
           {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer">{t({ en: 'Code on GitHub', sv: 'Koden på GitHub' })}</a>}
         </p>
       )}
@@ -94,11 +97,12 @@ function Card({ p, t }) {
 
 export default function Projects() {
   const t = useT();
+  const lang = useLang();
   return (
     <section id="projects" className="page alt">
       <h2 className="page-header">{t({ en: 'Projects', sv: 'Projekt' })}</h2>
       <div className="project-grid featured">
-        {featured.map(p => <Card key={p.app} p={p} t={t} />)}
+        {featured.map(p => <Card key={p.app} p={p} t={t} lang={lang} />)}
       </div>
       <h3 className="more-header">{t({ en: 'More tools', sv: 'Fler verktyg' })}</h3>
       <ul className="more-projects">
