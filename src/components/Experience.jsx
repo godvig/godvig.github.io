@@ -50,6 +50,7 @@ const jobs = [
   },
   {
     when: '2017 – 2018', role: { en: 'Developer and Marketer', sv: 'Utvecklare och marknadsförare' }, org: 'eEducation Albert', place: { en: 'Gothenburg', sv: 'Göteborg' },
+    logo: 'albert',
     text: {
       en: 'Field sales during the launch of the maths app, then content development during its expansion.',
       sv: 'Fältförsäljning när matteappen lanserades, sedan innehållsutveckling när den växte.',
