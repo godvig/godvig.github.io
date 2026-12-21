@@ -189,6 +189,8 @@ export default function TravelMap() {
   const [asked] = useState(takePendingPlace);
   const [selected, setSelected] = useState(asked || 'gothenburg');
   const [expanded, setExpanded] = useState({});
+  // Ids of places drawn fanned out around their shared spot, because they sit too close to come apart by zooming
+  const [fanned, setFanned] = useState([]);
   const [viewId, setViewId] = useState('europe');
   // Per category: are its markers drawn, and is its area layer drawn (country colours / mountain ranges / national parks)?
   const [show, setShow] = useState(() => Object.fromEntries(Object.keys(kinds).map(k => [k, { markers: k === 'lived', area: k === 'lived' }])));
@@ -248,6 +250,7 @@ export default function TravelMap() {
 
   const goToView = v => {
     setViewId(v.id);
+    setFanned([]);
     animateTo(v.bounds ? fitTransform(v.bounds) : zoomIdentity);
   };
 
@@ -264,8 +267,13 @@ export default function TravelMap() {
     animateTo(centredOn(p.coords, Math.max(t.k, 3)));
   };
 
-  // A numbered symbol zooms in until its places come apart
+  // A numbered symbol zooms in until its places come apart. Places that would still overlap at full zoom
+  // (two sites in the same city) are fanned out around their spot instead, so each can be picked.
   const openCluster = members => {
+    const pts = members.map(m => projection(m.p.coords));
+    const span = Math.max(...pts.flatMap(a => pts.map(b => Math.hypot(a[0] - b[0], a[1] - b[1]))));
+    if (span * MAX_ZOOM < CLUSTER_PX * ms) { setFanned(members.map(m => m.p.id)); return; }
+    setFanned([]);
     const lons = members.map(m => m.p.coords[0]), lats = members.map(m => m.p.coords[1]);
     const box = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
     const k = Math.min(MAX_ZOOM, Math.max(fitTransform(box).k * 0.45, t.k * 1.6));
@@ -276,7 +284,7 @@ export default function TravelMap() {
   // Clicking anywhere on the map that isn't a symbol clears the selection
   // (a drag doesn't count as a click, so moving the map keeps it)
   const onMapClick = e => {
-    if (!e.target.closest('.marker')) setSelected(null);
+    if (!e.target.closest('.marker')) { setSelected(null); setFanned([]); }
   };
 
   const drawn = places.filter(p => showsPlace(show, p));
@@ -336,11 +344,20 @@ export default function TravelMap() {
   const onScreen = ordered
     .map(p => { const [x, y] = t.apply(projection(p.coords)); return { p, x, y }; })
     .filter(m => m.x > -20 && m.x < W + 20 && m.y > -20 && m.y < H + 20);
-  const loose = m => !CLUSTERED.includes(m.p.kind) || m.p.id === selected;
+  const loose = m => !CLUSTERED.includes(m.p.kind) || m.p.id === selected || fanned.includes(m.p.id);
   const groups = CLUSTERED.flatMap(kind => cluster(onScreen.filter(m => !loose(m) && m.p.kind === kind), CLUSTER_PX * ms));
   const clusters = groups.filter(g => g.members.length > 1);
   const single = new Set(groups.filter(g => g.members.length === 1).map(g => g.members[0].p.id));
-  const markers = onScreen.filter(m => loose(m) || single.has(m.p.id));
+  // Fanned places sit evenly on a small circle around the spot they share, each joined to it by a thin line
+  const fan = onScreen.filter(m => fanned.includes(m.p.id));
+  const hub = fan.length > 1 && { x: fan.reduce((s, m) => s + m.x, 0) / fan.length, y: fan.reduce((s, m) => s + m.y, 0) / fan.length };
+  const spokes = hub ? fan.map((m, i) => {
+    const a = (i / fan.length) * 2 * Math.PI - Math.PI / 2 + (fan.length === 2 ? Math.PI / 2 : 0);
+    const r = (fan.length > 4 ? 34 : 24) * ms;
+    return { id: m.p.id, x: hub.x + r * Math.cos(a), y: hub.y + r * Math.sin(a) };
+  }) : [];
+  const spoke = id => spokes.find(s => s.id === id);
+  const markers = onScreen.filter(m => loose(m) || single.has(m.p.id)).map(m => ({ ...m, ...(spoke(m.p.id) || {}) }));
 
   return (
     <section id="map" className="page map-page">
@@ -457,9 +474,16 @@ export default function TravelMap() {
                   </g>
                 );
               })}
+              {hub && (
+                <g className="fan" aria-hidden="true">
+                  {spokes.map(s => <line key={s.id} x1={hub.x} y1={hub.y} x2={s.x} y2={s.y} />)}
+                  <circle cx={hub.x} cy={hub.y} r={2.5 * ms} />
+                </g>
+              )}
               {markers.map(({ p, x, y }) => {
                 const isSel = p.id === selected;
                 const label = isSel || (showLabels && (p.kind === 'lived' || p.kind === 'work'));
+                const side = spoke(p.id) && hub && x < hub.x ? 'left' : null;
                 return (
                   <g
                     key={p.id}
@@ -475,7 +499,7 @@ export default function TravelMap() {
                     <title>{nm(p.city)}</title>
                     <circle r="13" className="hit" />
                     <Symbol kind={p.kind} heritage={p.heritage} selected={isSel} />
-                    {label && <text x={isSel ? 17 : 11} y="4">{nm(p.city)}</text>}
+                    {label && <text x={side ? (isSel ? -17 : -11) : (isSel ? 17 : 11)} y="4" textAnchor={side ? 'end' : undefined}>{nm(p.city)}</text>}
                   </g>
                 );
               })}

@@ -266,6 +266,8 @@ a.logo:hover, a.logo:focus-visible { transform: scale(1.06); }
 .country.visited { fill: var(--green); }
 
 .marker { cursor: pointer; outline: none; }
+.fan line { stroke: #fff; stroke-width: 1.5; opacity: 0.85; }
+.fan circle { fill: #fff; }
 .marker circle { fill: var(--orange); stroke: #fff; stroke-width: 2; }
 .marker.lived circle { fill: var(--purple); }
 .marker.visited circle { fill: #fff; stroke: #1f7a4d; stroke-width: 2.5; }
