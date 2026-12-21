@@ -7,6 +7,28 @@ import { casePath } from './CaseStudy.jsx';
 // Featured projects get a full card. `more` projects are one compact line each.
 const featured = [
   {
+    name: 'Släktsagan',
+    app: 'https://xn--slktsagan-w2a.se/', // släktsagan.se, written in the form every browser and crawler accepts
+    code: 'https://github.com/godvig/family-saga',
+    img: 'slaktsagan',
+    text: {
+      en: 'Build your family history together: family tree, fan chart, sources, timeline and map, made for sharing and working on with relatives. Runs in the browser with no account, so try the example or your own family.',
+      sv: 'Bygg släktens historia tillsammans: släktträd, antavla, källor, tidslinje och karta, gjort för att delas och fyllas på med släktingar. Körs i webbläsaren utan konto, så testa exemplet eller din egen släkt.',
+    },
+    status: 'Live',
+  },
+  {
+    name: 'Shadowbook',
+    app: 'https://shadowbook.godvig.com/',
+    code: 'https://github.com/godvig/shadowbook',
+    img: 'shadowbook',
+    text: {
+      en: 'Chess prep: spar against a bot that opens like any chess.com or Lichess player. The Library turns your openings, a Lichess study or your own games into decks you drill with spaced repetition. Free, in the browser, no account.',
+      sv: 'Schackförberedelser: träna mot en bot som öppnar som valfri spelare på chess.com eller Lichess. Library gör dina öppningar, en Lichess-studie eller dina egna partier till kortlekar som du nöter in med spaced repetition. Gratis, i webbläsaren, utan konto.',
+    },
+    status: 'Live',
+  },
+  {
     name: 'Jobbpulsen',
     app: 'https://jobbpulsen.se/',
     study: 'jobbpulsen',
@@ -24,28 +46,6 @@ const featured = [
     text: {
       en: 'Calculators for Swedish sole traders: what is left after tax and fees. Every row shows its formula, inputs and source, and the calculation engine is checked line by line against the Swedish Tax Agency\u2019s own service.',
       sv: 'Kalkylatorer för svenska enskilda firmor: vad blir kvar efter skatt och avgifter. Varje rad visar formel, insatta siffror och källa, och räknemotorn är kontrollerad rad för rad mot Skatteverkets egen tjänst.',
-    },
-    status: 'Live',
-  },
-  {
-    name: 'Shadowbook',
-    app: 'https://shadowbook.godvig.com/',
-    code: 'https://github.com/godvig/shadowbook',
-    img: 'shadowbook',
-    text: {
-      en: 'Chess prep: spar against a bot that opens like any chess.com or Lichess player. The Library turns your openings, a Lichess study or your own games into decks you drill with spaced repetition. Free, in the browser, no account.',
-      sv: 'Schackförberedelser: träna mot en bot som öppnar som valfri spelare på chess.com eller Lichess. Library gör dina öppningar, en Lichess-studie eller dina egna partier till kortlekar som du nöter in med spaced repetition. Gratis, i webbläsaren, utan konto.',
-    },
-    status: 'Live',
-  },
-  {
-    name: 'Släktsagan',
-    app: 'https://xn--slktsagan-w2a.se/', // släktsagan.se, written in the form every browser and crawler accepts
-    code: 'https://github.com/godvig/family-saga',
-    img: 'slaktsagan',
-    text: {
-      en: 'Build your family history together: family tree, fan chart, sources, timeline and map, made for sharing and working on with relatives. Runs in the browser with no account, so try the example or your own family.',
-      sv: 'Bygg släktens historia tillsammans: släktträd, antavla, källor, tidslinje och karta, gjort för att delas och fyllas på med släktingar. Körs i webbläsaren utan konto, så testa exemplet eller din egen släkt.',
     },
     status: 'Live',
   },
