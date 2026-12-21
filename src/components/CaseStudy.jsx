@@ -15,7 +15,7 @@ export const STUDIES = {
     },
     description: {
       en: 'A daily count of every job ad in Sweden’s national job board, per municipality and occupation, kept as history. How it is built, what broke, and what I learned.',
-      sv: 'En daglig räkning av alla lediga jobb i Arbetsförmedlingens Platsbanken, per kommun och yrkesområde, sparad som historik. Hur den är byggd, vad som gick sönder och vad jag lärde mig.',
+      sv: 'Daglig räkning av alla lediga jobb i Platsbanken, per kommun och yrkesområde. Hur den är byggd, vad som gick sönder och vad jag lärde mig.',
     },
     lede: {
       en: 'A daily count of every job ad in Sweden’s national job board, per municipality and occupation, kept as history so you can see where the labour market is moving.',
