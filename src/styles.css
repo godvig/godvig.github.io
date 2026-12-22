@@ -314,6 +314,7 @@ a.logo:hover, a.logo:focus-visible { transform: scale(1.06); }
 /* ---------- Contact ---------- */
 .contact { text-align: center; }
 .page.contact { padding-bottom: 3.5rem; }
+.contact-intro { margin-bottom: 2rem; text-wrap: balance; }
 .contact-container { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
 .contact-box { display: flex; flex-direction: column; align-items: center; width: 110px; text-decoration: none; }
 .profile-pic { display: block; width: 90px; height: 90px; border-radius: 50%; background-repeat: no-repeat; transition: transform 0.2s; }
@@ -331,7 +332,6 @@ a.logo:hover, a.logo:focus-visible { transform: scale(1.06); }
 .phonemail a:hover { color: var(--orange); }
 .icon { width: 16px; height: 16px; background-size: 15px; background-repeat: no-repeat; background-position: center; display: inline-block; }
 .icon.mail { background-image: url(/img/logos/mail.png); }
-.icon.telephone { background-image: url(/img/logos/phone.png); }
 
 /* ---------- Footer ---------- */
 footer { background: var(--grey); }

@@ -11,7 +11,11 @@ export default function Contact() {
   const t = useT();
   return (
     <section id="contact" className="page contact">
-      <h2 className="page-header">{t({ en: 'Get in contact', sv: 'Hör av dig' })}</h2>
+      <h2 className="page-header">{t({ en: 'Get in touch', sv: 'Hör av dig' })}</h2>
+      <p className="text-block contact-intro">{t({
+        en: 'Write to me, in English or Swedish. About an integration, one of the tools, or a place I should visit.',
+        sv: 'Kontakta mig gärna, på svenska eller engelska. Om en integration, ett av verktygen eller en plats jag borde resa till.',
+      })}</p>
 
       <div className="contact-container">
         {profiles.map(p => (
