@@ -17,7 +17,7 @@ export default function Home() {
           <img className="cv-pic" src="/img/pictures/CV-bild.jpg" alt="Adam Englund" />
         </div>
       </div>
-      <a className="arrow" href="#about" aria-label={t({ en: 'Scroll down', sv: 'Scrolla ner' })} />
+      <a className="arrow" href="#projects" aria-label={t({ en: 'Scroll down', sv: 'Scrolla ner' })} />
     </section>
   );
 }

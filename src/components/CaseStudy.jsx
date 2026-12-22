@@ -23,9 +23,9 @@ export const STUDIES = {
     },
     facts: [
       { k: { en: 'What', sv: 'Vad' }, v: { en: 'Data pipeline, static site, scheduled operations', sv: 'Dataflöde, statisk sajt, schemalagd drift' } },
-      { k: { en: 'Scale', sv: 'Storlek' }, v: { en: 'About 42,000 ads counted per municipality and occupational area', sv: 'Cirka 42 000 annonser, räknade per kommun och yrkesområde' } },
+      { k: { en: 'Scale', sv: 'Storlek' }, v: { en: 'About 43,000 ads counted per municipality and occupational area', sv: 'Cirka 43 000 annonser, räknade per kommun och yrkesområde' } },
       { k: { en: 'Runs on', sv: 'Körs på' }, v: { en: 'GitHub Actions, Cloudflare (Workers, static hosting)', sv: 'GitHub Actions, Cloudflare (Workers, statisk hosting)' } },
-      { k: { en: 'Status', sv: 'Status' }, v: { en: 'Live, updated several times a day. Not yet open to search engines.', sv: 'Live, uppdateras flera gånger per dag. Inte öppen för sökmotorer än.' } },
+      { k: { en: 'Status', sv: 'Status' }, v: { en: 'Live since December 2026 and open to search engines.', sv: 'Live sedan december 2026 och öppen för sökmotorer.' } },
     ],
     problem: {
       h: { en: 'The problem', sv: 'Problemet' },
@@ -62,13 +62,13 @@ export const STUDIES = {
         },
       },
       {
-        h: { en: 'Measure before showing anything AI-made', sv: 'Mät innan något AI-gjort visas' },
+        h: { en: 'Code owns the figures, AI may phrase them', sv: 'Koden äger siffrorna, AI får formulera' },
         p: {
           en: [
-            'Reading ads with a language model (workplace type, languages, education, seniority) is built but deliberately switched off on the live site. The plan is to label 50 ads by hand, myself, and to write down the accuracy thresholds before the first measurement. Only what passes is shown, and it will be marked as AI-interpreted.',
+            'AI writes the weekly intro. Code rejects it if a number or a municipality is missing from the facts, and a template is shown instead. Interpreting ad texts is built but switched off. First I label 50 ads by hand and write down how accurate it has to be.',
           ],
           sv: [
-            'Att läsa annonser med en språkmodell (arbetsplats, språk, utbildning, senioritet) är byggt men medvetet avstängt på den publika sajten. Planen är att jag märker 50 annonser för hand, själv, och skriver ned gränserna för träffsäkerhet innan första mätningen. Bara det som klarar dem visas, och det märks som AI-tolkat.',
+            'Veckans ingress skrivs av AI. Koden stoppar den om en siffra eller en kommun saknas i underlaget, och då visas en malltext i stället. Tolkningen av annonstexter är byggd men avstängd. Först märker jag 50 annonser för hand och skriver ned hur träffsäker den måste vara.',
           ],
         },
       },
@@ -80,17 +80,17 @@ export const STUDIES = {
         },
       },
       {
-        h: { en: 'Stay out of search until it is stable', sv: 'Stanna utanför sökmotorerna tills det är stabilt' },
+        h: { en: 'Open to search once it holds', sv: 'Öppna för sök när driften håller' },
         p: {
-          en: ['The site is public but marked noindex. It opens to search engines after a stable week of operation, so the first thing a search engine sees is a site that works.'],
-          sv: ['Sajten är publik men noindex-märkt. Den öppnas för sökmotorer efter en stabil driftvecka, så att det första en sökmotor ser är en sajt som fungerar.'],
+          en: ['The site stayed out of Google while operations were shaky, and opened a week after the last outage.'],
+          sv: ['Sajten var dold för Google medan driften svajade, och öppnades en vecka efter det senaste stoppet.'],
         },
       },
     ],
     nextH: { en: 'What is next', sv: 'Vad som händer härnäst' },
     next: {
-      en: ['Open the site to search engines.', 'Measure the AI reading of ads against the 50 hand-labelled ones, and show only what passes.', 'Filters on employment type and working hours.'],
-      sv: ['Öppna sajten för sökmotorer.', 'Mäta AI-läsningen av annonser mot de 50 handmärkta, och bara visa det som klarar gränserna.', 'Filter på anställningsform och arbetstid.'],
+      en: ['Pages per occupation, for job seekers.', 'Measure the AI reading of ads against the 50 hand-labelled ones, and show only what passes.', 'Filters on employment type and working hours.'],
+      sv: ['Sidor per yrke, för den som söker jobb.', 'Mäta AI-läsningen av annonser mot de 50 handmärkta, och bara visa det som klarar gränserna.', 'Filter på anställningsform och arbetstid.'],
     },
     openApp: { en: 'Open Jobbpulsen', sv: 'Öppna Jobbpulsen' },
     closing: {

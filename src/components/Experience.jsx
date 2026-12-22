@@ -4,11 +4,11 @@ import { useT } from '../i18n.jsx';
 // url: the employer's website, opened from the logo
 const jobs = [
   {
-    when: { en: '2022 – now', sv: '2022 – idag' }, role: { en: 'Application Specialist', sv: 'Applikationsspecialist' }, org: 'Centiro', place: { en: 'Gothenburg', sv: 'Göteborg' },
+    when: { en: '2022 – now', sv: '2022 – idag' }, role: { en: 'Application Specialist', sv: 'Applikationsspecialist' }, org: 'Centiro', place: 'Borås',
     logo: 'centiro', url: 'https://www.centiro.com/',
     text: {
       en: 'Integrate customers\' warehouse management systems, mostly SAP and Manhattan, with Centiro\'s TMS. Customers include Zalando and other global fashion, sportswear and luxury brands. Client contact, testing, project management and development in C#/.NET, from customer feedback to production deploy. Led a six-month product trial for a major fashion brand one month into the job.',
-      sv: 'Integrerar kunders lagersystem, främst SAP och Manhattan, med Centiros TMS. Bland kunderna finns Zalando och andra globala mode-, sport- och lyxvarumärken. Kundkontakt, test, projektledning och utveckling i C#/.NET, från kundens feedback till driftsättning. Ledde en sex månader lång produkttest för ett stort modevarumärke redan efter en månad på jobbet.',
+      sv: 'Integrerar kunders lagersystem, främst SAP och Manhattan, med Centiros TMS. Bland kunderna finns Zalando och andra globala mode-, sport- och lyxvarumärken. Kundkontakt, test, projektledning och utveckling i C#/.NET, från kundens feedback till driftsättning. Ledde ett sex månader långt produkttest för ett stort modevarumärke redan efter en månad på jobbet.',
     },
   },
   {
@@ -41,14 +41,6 @@ const jobs = [
     logo: 'volvo', url: 'https://www.volvocars.com/',
   },
   {
-    when: '2017', role: { en: 'Chairman', sv: 'Ordförande' }, org: 'ESTIEM Local Group Gothenburg', place: { en: 'Gothenburg', sv: 'Göteborg' },
-    logo: 'estiem', url: 'https://estiem.org/',
-    text: {
-      en: 'Led the Gothenburg board of the European Students of Industrial Engineering and Management, organising events for students from across Europe, including a semi-final of TIMES, Europe\'s largest case competition.',
-      sv: 'Ledde Göteborgsstyrelsen för European Students of Industrial Engineering and Management och arrangerade evenemang för studenter från hela Europa, bland annat en semifinal i TIMES, Europas största case-tävling.',
-    },
-  },
-  {
     when: '2017 – 2018', role: { en: 'Developer and Marketer', sv: 'Utvecklare och marknadsförare' }, org: 'eEducation Albert', place: { en: 'Gothenburg', sv: 'Göteborg' },
     logo: 'albert',
     text: {
@@ -57,19 +49,27 @@ const jobs = [
     },
   },
   {
+    when: '2017', role: { en: 'Chairman', sv: 'Ordförande' }, org: 'ESTIEM Local Group Gothenburg', place: { en: 'Gothenburg', sv: 'Göteborg' },
+    logo: 'estiem', url: 'https://estiem.org/',
+    text: {
+      en: 'Led the Gothenburg board of the European Students of Industrial Engineering and Management, organising events for students from across Europe, including a semi-final of TIMES, Europe\'s largest case competition.',
+      sv: 'Ledde Göteborgsstyrelsen för European Students of Industrial Engineering and Management och arrangerade evenemang för studenter från hela Europa, bland annat en semifinal i TIMES, Europas största case-tävling.',
+    },
+  },
+  {
+    when: '2011 – 2016', role: { en: 'Equity Analyst, Financial Administrator and Board Member', sv: 'Aktieanalytiker, ekonomiansvarig och styrelseledamot' }, org: 'Kurdistan Investment Company', place: 'Lund',
+    logo: 'kic',
+    text: {
+      en: 'An investment company focused on the Kurdistan Region of Iraq. Wrote the monthly fact sheets for investors, analysed companies on the Iraq Stock Exchange for the investment committee and managed part of the portfolio. Ran the bookkeeping towards the auditors, presented the financial statements to the board, and travelled to Erbil to help prepare the launch of the Erbil Stock Exchange.',
+      sv: 'Ett investmentbolag med fokus på Kurdistanregionen i Irak. Skrev de månatliga faktabladen till investerarna, analyserade bolag på Iraks börs åt investeringskommittén och förvaltade en del av portföljen. Skötte bokföringen mot revisorerna, presenterade bokslutet för styrelsen och reste till Erbil för att hjälpa till inför lanseringen av Erbilbörsen.',
+    },
+  },
+  {
     when: '2012 – 2014', role: { en: 'Research Analyst', sv: 'Analytiker' }, org: 'Godvig Capital Management', place: { en: 'Luxembourg', sv: 'Luxemburg' },
     logo: 'gcm',
     text: {
       en: 'Market analysis of companies on the Iraq Stock Exchange and input to the investment committee ahead of investment decisions.',
       sv: 'Marknadsanalys av bolag på Iraks börs och underlag till investeringskommittén inför investeringsbeslut.',
-    },
-  },
-  {
-    when: '2011 – 2015', role: { en: 'Equity Analyst, Financial Administrator and Board Member', sv: 'Aktieanalytiker, ekonomiansvarig och styrelseledamot' }, org: 'Kurdistan Investment Company', place: 'Lund',
-    logo: 'kic',
-    text: {
-      en: 'An investment company focused on the Kurdistan Region of Iraq. Wrote the monthly fact sheets for investors, analysed companies on the Iraq Stock Exchange for the investment committee and managed part of the portfolio. Ran the bookkeeping towards the auditors, presented the financial statements to the board, and travelled to Erbil to help prepare the launch of the Erbil Stock Exchange.',
-      sv: 'Ett investmentbolag med fokus på Kurdistanregionen i Irak. Skrev de månatliga faktabladen till investerarna, analyserade bolag på Iraks börs åt investeringskommittén och förvaltade en del av portföljen. Skötte bokföringen mot revisorerna, presenterade bokslutet för styrelsen och reste till Erbil för att hjälpa till inför lanseringen av Erbilbörsen.',
     },
   },
 ];
@@ -112,8 +112,8 @@ const writing = [
 ];
 
 const languages = {
-  en: 'Swedish (native), English (fluent, IELTS 8.5), German (advanced), Italian (B1), Spanish (A2), and basic French, Luxembourgish, Danish and Norwegian.',
-  sv: 'Svenska (modersmål), engelska (flytande, IELTS 8,5), tyska (avancerad), italienska (B1), spanska (A2) samt grundläggande franska, luxemburgiska, danska och norska.',
+  en: 'Swedish (native), English (fluent, IELTS 8.5), German (C1), Danish and Norwegian (B2), Italian (B1), Spanish (A2), and basic French and Luxembourgish.',
+  sv: 'Svenska (modersmål), engelska (flytande, IELTS 8,5), tyska (C1), danska och norska (B2), italienska (B1), spanska (A2) samt grundläggande franska och luxemburgiska.',
 };
 
 function Logo({ job }) {

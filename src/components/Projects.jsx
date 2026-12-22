@@ -23,8 +23,8 @@ const featured = [
     code: 'https://github.com/godvig/shadowbook',
     img: 'shadowbook',
     text: {
-      en: 'Chess prep: spar against a bot that opens like any chess.com or Lichess player. The Library turns your openings, a Lichess study or your own games into decks you drill with spaced repetition. Free, in the browser, no account.',
-      sv: 'Schackförberedelser: träna mot en bot som öppnar som valfri spelare på chess.com eller Lichess. Library gör dina öppningar, en Lichess-studie eller dina egna partier till kortlekar som du nöter in med spaced repetition. Gratis, i webbläsaren, utan konto.',
+      en: 'Chess prep: spar against a bot that opens like any chess.com or Lichess player. In the Library you train your own openings, from your games or a Lichess study. Each move comes back just before you would forget it. Free, in the browser, no account.',
+      sv: 'Schackförberedelser: träna mot en bot som öppnar som valfri spelare på chess.com eller Lichess. I Library övar du dina egna öppningar, från egna partier eller en Lichess-studie. Varje drag kommer tillbaka precis innan du hinner glömma det. Gratis, i webbläsaren, utan konto.',
     },
     status: 'Live',
   },
@@ -44,8 +44,8 @@ const featured = [
     app: 'https://vadblirkvar.se/',
     img: 'vadblirkvar',
     text: {
-      en: 'Calculators for Swedish sole traders: what is left after tax and fees. Every row shows its formula, inputs and source, and the calculation engine is checked line by line against the Swedish Tax Agency\u2019s own service.',
-      sv: 'Kalkylatorer för svenska enskilda firmor: vad blir kvar efter skatt och avgifter. Varje rad visar formel, insatta siffror och källa, och räknemotorn är kontrollerad rad för rad mot Skatteverkets egen tjänst.',
+      en: 'A calculator for Swedish sole traders: what is left after tax and fees. Every row shows its formula, inputs and source, and the calculation engine is checked line by line against the Swedish Tax Agency\u2019s own service.',
+      sv: 'En kalkylator för enskild firma: vad blir kvar efter skatt och avgifter. Varje rad visar formel, insatta siffror och källa, och räknemotorn är kontrollerad rad för rad mot Skatteverkets egen tjänst.',
     },
     status: 'Live',
   },
@@ -58,7 +58,7 @@ const more = [
     code: 'https://github.com/godvig/market-screener',
     text: {
       en: 'Watchlists with scorecards and candlestick charts. The demo runs on made-up prices.',
-      sv: 'Bevakningslistor med poängkort och candlestick-grafer. Demon går på påhittade kurser.',
+      sv: 'Bevakningslistor med poängkort och kursgrafer. Demon går på påhittade kurser.',
     },
     status: 'Demo',
   },
