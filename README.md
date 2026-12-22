@@ -1,6 +1,6 @@
 # adamenglund.eu
 
-[![Deploy](https://github.com/godvig/godvig.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/godvig/godvig.github.io/actions/workflows/deploy.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Deploy](https://github.com/godvig/godvig.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/godvig/godvig.github.io/actions/workflows/deploy.yml) [![CI](https://github.com/godvig/godvig.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/godvig/godvig.github.io/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 My personal website: who I am, what I build and where I've been. It started in 2019 as my first React project and was rebuilt in 2026 as a fast, bilingual, search-friendly page with an interactive travel map.
 
@@ -41,13 +41,13 @@ scripts/prerender.mjs  renders / and /sv/ to static HTML after the build
 scripts/check-build.mjs  smoke test of the built pages
 ```
 
-React 18 + Vite 5. No UI framework, no cookies, no third-party scripts. Visits are counted anonymously with [GoatCounter](https://www.goatcounter.com/): `src/counter.js` sends one request per page load with the path, title, referrer and screen width, and nothing when the browser sends Do Not Track. Hosted on GitHub Pages with a custom domain; every push to `main` builds, tests and deploys.
+React 18 + Vite 8. No UI framework, no cookies, no third-party scripts. Visits are counted anonymously with [GoatCounter](https://www.goatcounter.com/): `src/counter.js` sends one request per page load with the path, title, referrer and screen width, and nothing when the browser sends Do Not Track. Hosted on GitHub Pages with a custom domain; every push to `main` builds, tests and deploys.
 
 To edit content: texts live next to the component that shows them, as `{ en, sv }` pairs. Places on the map are in `src/data/places.js`.
 
 ## Tests
 
-`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent), then checks the built site: both languages are prerendered, with the right `lang`, canonical and `hreflang` tags and key content in each. It runs in CI before every deploy, so a broken build never goes live.
+`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent), then checks the built site: both languages are prerendered, with the right `lang`, canonical and `hreflang` tags and key content in each. It runs in CI on every pull request and before every deploy, so a broken build never goes live.
 
 ## Roadmap
 
