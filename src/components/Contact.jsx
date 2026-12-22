@@ -1,9 +1,10 @@
 import React from 'react';
 import { useT } from '../i18n.jsx';
+import { LINKEDIN, GITHUB, EMAIL } from '../data/contact.js';
 
 const profiles = [
-  { id: 'linkedin', href: 'https://linkedin.com/in/adamenglund', label: 'LinkedIn' },
-  { id: 'github', href: 'https://github.com/godvig', label: 'GitHub' },
+  { id: 'linkedin', href: LINKEDIN, label: 'LinkedIn' },
+  { id: 'github', href: GITHUB, label: 'GitHub' },
   { id: 'couchsurfing', href: 'https://couchsurfing.com/adam-englund', label: 'Couchsurfing' },
 ];
 
@@ -27,7 +28,7 @@ export default function Contact() {
       </div>
 
       <div className="phonemail">
-        <a href="mailto:adamenglund@godvig.com"><span className="icon mail" />adamenglund@godvig.com</a>
+        <a href={`mailto:${EMAIL}`}><span className="icon mail" />{EMAIL}</a>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header.jsx';
+import MenuItems from './components/MenuItems.jsx';
 import SideDrawer from './components/SideDrawer.jsx';
 import DrawerToggleButton from './components/DrawerToggleButton.jsx';
 import Backdrop from './components/Backdrop.jsx';
@@ -12,13 +13,36 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import { LangProvider } from './i18n.jsx';
 
+// The browser tab's title. The build writes it into the two start pages (scripts/prerender.mjs),
+// and it follows when the visitor switches language.
+export const TITLE = {
+  en: 'Adam Englund – system integrations and side projects',
+  sv: 'Adam Englund – systemintegrationer och egna projekt',
+};
+
 export default function App({ lang = 'en' }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const close = () => setDrawerOpen(false);
+  const button = useRef(null);
+
+  // Escape closes the drawer and puts the keyboard back on the button that opened it.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = e => {
+      if (e.key !== 'Escape') return;
+      close();
+      button.current.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
 
   return (
-    <LangProvider initial={lang}>
-      <DrawerToggleButton open={drawerOpen} click={() => setDrawerOpen(o => !o)} />
+    <LangProvider initial={lang} title={TITLE}>
+      {/* From 900 px the menu is a row of links. Below that it is a button and a drawer (see styles.css). */}
+      <nav className="top-menu"><MenuItems /></nav>
+      <div className="menu-bar" />
+      <DrawerToggleButton open={drawerOpen} click={() => setDrawerOpen(o => !o)} buttonRef={button} />
       <SideDrawer show={drawerOpen} onNavigate={close} />
       {drawerOpen && <Backdrop click={close} />}
 

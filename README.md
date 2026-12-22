@@ -34,26 +34,25 @@ npm test         # checks the built pages
 index.html             head tags: title, Open Graph, Person structured data
 src/i18n.jsx           language context, detection and the { en, sv } text helper
 src/components/        one component per section (Home, Projects, About, Experience, Contact…)
+src/components/MenuItems.jsx   the menu: a row from 900 px and up (App.jsx), a drawer below that (SideDrawer.jsx)
 src/components/TravelMap.jsx   the map (d3-geo, d3-zoom, topojson), lazy-loaded via LazyMap.jsx
+src/components/NotFound.jsx    the page for addresses that do not exist, in both languages
+src/mapNames.js        which place names the map has room for, and on which side of the dot they go
 src/data/places.js     every place on the map, its notes and the Swedish place names
 src/counter.js         anonymous visit counting: what is sent, and when nothing is
-scripts/prerender.mjs  renders / and /sv/ to static HTML after the build
+public/fonts/          Nunito Sans, served from the site; the fonts shown until it has loaded are set up in src/styles.css
+scripts/prerender.mjs  renders the start pages, the case studies and 404.html to static HTML after the build
 scripts/check-build.mjs  smoke test of the built pages
 ```
 
-React 18 + Vite 8. No UI framework, no cookies, no third-party scripts. Visits are counted anonymously with [GoatCounter](https://www.goatcounter.com/): `src/counter.js` sends one request per page load with the path, title, referrer and screen width, and nothing when the browser sends Do Not Track. Hosted on GitHub Pages with a custom domain; every push to `main` builds, tests and deploys.
+React 18 + Vite 8. No UI framework, no cookies, no third-party scripts, and no fonts or pictures from other sites. Visits are counted anonymously with [GoatCounter](https://www.goatcounter.com/): `src/counter.js` sends one request per page load with the path, title, referrer and screen width, and nothing when the browser sends Do Not Track. Hosted on GitHub Pages with a custom domain; every push to `main` builds, tests and deploys.
 
 To edit content: texts live next to the component that shows them, as `{ en, sv }` pairs. Places on the map are in `src/data/places.js`.
 
 ## Tests
 
-`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent), then checks the built site: both languages are prerendered, with the right `lang`, canonical and `hreflang` tags and key content in each. It runs in CI on every pull request and before every deploy, so a broken build never goes live.
-
-## Roadmap
-
-- Self-hosted fonts
-- Taller map on mobile
+`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent) and for the place names on the map (never on top of each other), then checks the built site: both languages are prerendered, with the right title, `lang`, canonical and `hreflang` tags and key content in each, only the 404 page is kept out of search engines, and no page loads anything from another site. It runs in CI on every pull request and before every deploy, so a broken build never goes live.
 
 ## License
 
-[MIT](LICENSE) for the code. My texts, photos and the employer logos are not covered.
+[MIT](LICENSE) for the code. My texts, photos and the employer logos are not covered. The font Nunito Sans has its own licence, the [SIL Open Font License](public/fonts/OFL.txt).

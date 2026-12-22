@@ -1,11 +1,11 @@
 // Renders the page to static HTML after the client build, so crawlers and link previews see the content.
-// English goes to dist/index.html, Swedish to dist/sv/index.html (served at /sv/).
+// English goes to dist/index.html, Swedish to dist/sv/index.html (served at /sv/), unknown addresses get dist/404.html.
 import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 const SITE = 'https://adamenglund.eu';
-const { render, renderCase, STUDIES, casePath } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href);
+const { render, renderCase, renderNotFound, TITLE, STUDIES, casePath } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href);
 const file = resolve('dist/index.html');
 const template = readFileSync(file, 'utf8');
 if (!template.includes('<div id="app"></div>')) throw new Error('prerender: #app placeholder not found');
@@ -22,12 +22,13 @@ function replaceOnce(html, from, to) {
 }
 
 let en = template.replace('<link rel="canonical"', `${alternates}\n  <link rel="canonical"`);
+en = en.replace(/<title>[^<]*<\/title>/, `<title>${TITLE.en}</title>`);
 en = en.replace('<div id="app"></div>', `<div id="app">${render('en')}</div>`);
 writeFileSync(file, en);
 
 const sv = [
   ['<html lang="en">', '<html lang="sv">'],
-  [/<title>[^<]*<\/title>/, '<title>Adam Englund – systemintegrationer och egna projekt</title>'],
+  [/<title>[^<]*<\/title>/, `<title>${TITLE.sv}</title>`],
   [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Adam Englund, civilingenjör och ekonom i Göteborg. Jag arbetar med systemintegrationer och bygger verktyg som jag själv vill använda, som Släktsagan.">'],
   [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Civilingenjör och ekonom i Göteborg. Jag arbetar med systemintegrationer och bygger verktyg som jag själv vill använda.">'],
   [`<link rel="canonical" href="${SITE}/">`, `<link rel="canonical" href="${SITE}/sv/">`],
@@ -70,5 +71,16 @@ for (const slug of Object.keys(STUDIES)) {
   }
 }
 
+// The page GitHub Pages shows for every address that does not exist. It is in both languages and stays out of search
+// engines, so everything in <head> that describes the start page to them goes.
+let notFound = template;
+for (const about of [
+  /\s*<meta name="description" [^>]*>/, /\s*<link rel="canonical" [^>]*>/, /\s*<meta (?:property|name)="(?:og|profile|twitter):[^>]*>/g,
+  /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+]) notFound = notFound.replace(about, '');
+notFound = notFound.replace(/<title>[^<]*<\/title>/, '<title>Page not found · Sidan finns inte – Adam Englund</title>\n  <meta name="robots" content="noindex">');
+notFound = replaceOnce(notFound, '<div id="app"></div>', `<div id="app" data-page="404">${renderNotFound()}</div>`);
+writeFileSync(resolve('dist/404.html'), notFound);
+
 rmSync('dist-ssr', { recursive: true, force: true });
-console.log('prerendered dist/index.html, dist/sv/index.html and the case studies');
+console.log('prerendered dist/index.html, dist/sv/index.html, the case studies and dist/404.html');

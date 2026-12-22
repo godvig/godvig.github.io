@@ -20,16 +20,25 @@ export function detectLang() {
   return /^sv\b/i.test(primary) ? 'sv' : 'en';
 }
 
+/** Remember the visitor's choice, so that / keeps to it the next time. */
+export function saveLang(l) {
+  try { localStorage.setItem(KEY, l); } catch { /* storage can be blocked */ }
+}
+
 const LangContext = createContext({ lang: 'en', setLang: () => {} });
 
-export function LangProvider({ initial = 'en', children }) {
+/** `title` is the tab's title as { en, sv }; it follows the language along with <html lang>. */
+export function LangProvider({ initial = 'en', title, children }) {
   const [lang, setLangState] = useState(initial);
   const setLang = l => {
     setLangState(l);
-    try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
+    saveLang(l);
     history.replaceState(null, '', langPath(l));
   };
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    if (title) document.title = title[lang];
+  }, [lang]);
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
 }
 

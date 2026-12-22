@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { geoNaturalEarth1, geoPath, geoContains, geoArea } from 'd3-geo';
 import { feature } from 'topojson-client';
-import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
+import { zoom as d3zoom, zoomIdentity, zoomTransform } from 'd3-zoom';
 import { select } from 'd3-selection';
 import 'd3-transition';
 import world from '../data/world.json';
@@ -11,7 +11,10 @@ import { useT } from '../i18n.jsx';
 import { places, kinds, views, workCountries, workRegions, visitedCountries, visitedRegions, heritageTypes, svNames } from '../data/places.js';
 import { ranges, parks } from '../data/ranges.js';
 import { onFocusPlace, takePendingPlace } from '../mapFocus.js';
+import { placeNames } from '../mapNames.js';
 
+// The size of the world in map units. The drawing is always W wide. How tall it is follows the frame it is shown in:
+// as tall as the world on a computer, taller on a phone, where the frame is about square (see .map-frame svg).
 const W = 960, H = 500;
 const USA = 'United States of America';
 const CAN = 'Canada';
@@ -91,8 +94,8 @@ for (const p of places) {
 const projection = geoNaturalEarth1().fitSize([W, H], { type: 'FeatureCollection', features: allCountries });
 const path = geoPath(projection);
 
-// Zoom transform that fits a [[w, s], [e, n]] box into the map
-function fitTransform([[w, s], [e, n]], maxK = MAX_ZOOM) {
+// Zoom transform that fits a [[w, s], [e, n]] box into a drawing of height h
+function fitTransform([[w, s], [e, n]], h) {
   const pts = [];
   for (let i = 0; i <= 10; i++) {
     const lon = w + ((e - w) * i) / 10;
@@ -100,14 +103,28 @@ function fitTransform([[w, s], [e, n]], maxK = MAX_ZOOM) {
   }
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const k = Math.min(maxK, 0.92 / Math.max((x1 - x0) / W, (y1 - y0) / H));
-  return zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k);
+  const k = Math.min(MAX_ZOOM, 0.92 / Math.max((x1 - x0) / W, (y1 - y0) / h));
+  return zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, h / 2 - (k * (y0 + y1)) / 2).scale(k);
 }
 
-const centredOn = (coords, k) => {
+const centredOn = (coords, k, h) => {
   const [x, y] = projection(coords);
-  return zoomIdentity.translate(W / 2 - k * x, H / 2 - k * y).scale(k);
+  return zoomIdentity.translate(W / 2 - k * x, h / 2 - k * y).scale(k);
 };
+// The buttons above the map: a view with bounds fills the drawing, the one without is the whole world in the middle of it
+const viewTransform = (view, h) => (view.bounds ? fitTransform(view.bounds, h) : zoomIdentity.translate(0, (h - H) / 2));
+const focusOn = (coords, h) => centredOn(coords, (FOCUS_ZOOM * h) / H, h);
+
+// How wide a place name is on the map (the type is set by .marker text)
+const nameWidths = new Map();
+function nameWidth(name) {
+  if (!nameWidths.has(name)) {
+    const ruler = document.createElement('canvas').getContext('2d');
+    ruler.font = `800 15px ${getComputedStyle(document.body).fontFamily}`;
+    nameWidths.set(name, ruler.measureText(name).width);
+  }
+  return nameWidths.get(name);
+}
 
 // Group points that sit within `radius` of each other on screen. Each group keeps the average position.
 function cluster(items, radius) {
@@ -176,6 +193,7 @@ function Legend({ kind, heritage }) {
 }
 
 // ---------- Component ----------
+// What is under the heading in the map section (LazyMap.jsx)
 export default function TravelMap() {
   const tr = useT();
   const sv = tr({ en: false, sv: true });
@@ -183,6 +201,7 @@ export default function TravelMap() {
   const svgRef = useRef(null);
   const zoomRef = useRef(null);
   const [t, setT] = useState(zoomIdentity);
+  const [h, setH] = useState(H);
   // On small screens the whole map is shrunk; scale symbols back up so they stay easy to tap
   const [ms, setMs] = useState(1);
   // A place picked from the skyline before the map had loaded wins over the default
@@ -192,6 +211,8 @@ export default function TravelMap() {
   // Ids of places drawn fanned out around their shared spot, because they sit too close to come apart by zooming
   const [fanned, setFanned] = useState([]);
   const [viewId, setViewId] = useState('europe');
+  const viewNow = useRef(viewId);
+  viewNow.current = viewId;
   // Per category: are its markers drawn, and is its area layer drawn (country colours / mountain ranges / national parks)?
   const [show, setShow] = useState(() => Object.fromEntries(Object.keys(kinds).map(k => [k, { markers: k === 'lived', area: k === 'lived' }])));
 
@@ -206,7 +227,18 @@ export default function TravelMap() {
   });
 
   // Set up zoom: scroll wheel, pinch, double-click and dragging with the hand cursor
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const svg = select(svgRef.current);
+    // The size of the frame decides how tall the drawing is (h) and how much its symbols are enlarged (ms)
+    let height = H;
+    const measure = () => {
+      const { width, height: tall } = svgRef.current.getBoundingClientRect();
+      if (!width) return;
+      height = Math.max(H, Math.round((W * tall) / width));
+      setH(height);
+      setMs(Math.min(3, Math.max(1, W / width)));
+    };
+    measure();
     const z = d3zoom()
       .scaleExtent([1, MAX_ZOOM])
       .translateExtent([[0, 0], [W, H]])
@@ -216,14 +248,14 @@ export default function TravelMap() {
         if (e.sourceEvent) setViewId(null);
       });
     zoomRef.current = z;
-    select(svgRef.current).call(z);
+    svg.call(z);
     // Start zoomed in on Europe
-    const europe = views.find(v => v.id === 'europe');
+    const viewOf = id => views.find(v => v.id === id);
     const askedPlace = places.find(p => p.id === asked);
     if (askedPlace) {
       setViewId(null);
-      select(svgRef.current).call(z.transform, centredOn(askedPlace.coords, FOCUS_ZOOM));
-    } else if (europe && europe.bounds) select(svgRef.current).call(z.transform, fitTransform(europe.bounds));
+      svg.call(z.transform, focusOn(askedPlace.coords, height));
+    } else svg.call(z.transform, viewTransform(viewOf('europe'), height));
     // Later picks from the skyline: select the place, make sure its marker is drawn and move there
     const stopListening = onFocusPlace(id => {
       takePendingPlace(); // the map is here to act on it, so nothing is left waiting
@@ -232,14 +264,19 @@ export default function TravelMap() {
       setSelected(p.id);
       setViewId(null);
       updateShow(prev => ({ ...prev, [p.kind]: { ...prev[p.kind], markers: true } }));
-      select(svgRef.current).transition().duration(750).call(z.transform, centredOn(p.coords, FOCUS_ZOOM));
+      svg.transition().duration(750).call(z.transform, focusOn(p.coords, height));
     });
-    const ro = new ResizeObserver(([entry]) => {
-      const w = entry.contentRect.width;
-      if (w) setMs(Math.min(3, Math.max(1, W / w)));
+    // When the frame changes shape (a turned phone, a resized window), the chosen view is fitted again.
+    // If the visitor has moved the map, what was in the middle stays there.
+    const ro = new ResizeObserver(() => {
+      const before = height;
+      measure();
+      if (height === before) return;
+      const view = viewOf(viewNow.current), now = zoomTransform(svgRef.current);
+      svg.call(z.transform, view ? viewTransform(view, height) : zoomIdentity.translate(now.x, now.y + (height - before) / 2).scale(now.k));
     });
     ro.observe(svgRef.current);
-    return () => { stopListening(); ro.disconnect(); select(svgRef.current).on('.zoom', null); };
+    return () => { stopListening(); ro.disconnect(); svg.on('.zoom', null); };
   }, []);
 
   const animateTo = (transform, ms = 750) =>
@@ -251,7 +288,7 @@ export default function TravelMap() {
   const goToView = v => {
     setViewId(v.id);
     setFanned([]);
-    animateTo(v.bounds ? fitTransform(v.bounds) : zoomIdentity);
+    animateTo(viewTransform(v, h));
   };
 
   // Places in the middle half of the map are just selected.
@@ -261,10 +298,10 @@ export default function TravelMap() {
     setSelected(id);
     const [x, y] = projection(p.coords);
     const [sx, sy] = t.apply([x, y]);
-    const central = sx > W * 0.25 && sx < W * 0.75 && sy > H * 0.25 && sy < H * 0.75;
+    const central = sx > W * 0.25 && sx < W * 0.75 && sy > h * 0.25 && sy < h * 0.75;
     if (central) return;
     setViewId(null);
-    animateTo(centredOn(p.coords, Math.max(t.k, 3)));
+    animateTo(centredOn(p.coords, Math.max(t.k, 3), h));
   };
 
   // A numbered symbol zooms in until its places come apart. Places that would still overlap at full zoom
@@ -276,9 +313,9 @@ export default function TravelMap() {
     setFanned([]);
     const lons = members.map(m => m.p.coords[0]), lats = members.map(m => m.p.coords[1]);
     const box = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
-    const k = Math.min(MAX_ZOOM, Math.max(fitTransform(box).k * 0.45, t.k * 1.6));
+    const k = Math.min(MAX_ZOOM, Math.max(fitTransform(box, h).k * 0.45, t.k * 1.6));
     setViewId(null);
-    animateTo(centredOn([(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2], k));
+    animateTo(centredOn([(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2], k, h));
   };
 
   // Clicking anywhere on the map that isn't a symbol clears the selection
@@ -343,7 +380,7 @@ export default function TravelMap() {
   // numbered symbol per kind, which splits up as the visitor zooms in. The selected place always stands alone.
   const onScreen = ordered
     .map(p => { const [x, y] = t.apply(projection(p.coords)); return { p, x, y }; })
-    .filter(m => m.x > -20 && m.x < W + 20 && m.y > -20 && m.y < H + 20);
+    .filter(m => m.x > -20 && m.x < W + 20 && m.y > -20 && m.y < h + 20);
   const loose = m => !CLUSTERED.includes(m.p.kind) || m.p.id === selected || fanned.includes(m.p.id);
   const groups = CLUSTERED.flatMap(kind => cluster(onScreen.filter(m => !loose(m) && m.p.kind === kind), CLUSTER_PX * ms));
   const clusters = groups.filter(g => g.members.length > 1);
@@ -358,10 +395,20 @@ export default function TravelMap() {
   }) : [];
   const spoke = id => spokes.find(s => s.id === id);
   const markers = onScreen.filter(m => loose(m) || single.has(m.p.id)).map(m => ({ ...m, ...(spoke(m.p.id) || {}) }));
+  // The selected place shows its name, and closer in so do the places I have lived and worked in, as far as there is
+  // room (see mapNames.js). A place in a fan has its name on the outside.
+  const named = markers
+    .filter(m => m.p.id === selected || (showLabels && (m.p.kind === 'lived' || m.p.kind === 'work')))
+    .filter(m => m.x >= 0 && m.x <= W && m.y >= 0 && m.y <= h)
+    .sort((a, b) => (b.p.id === selected) - (a.p.id === selected));
+  const nameSide = placeNames(named.map(m => ({
+    id: m.p.id, x: m.x, y: m.y, width: nameWidth(nm(m.p.city)),
+    ...(m.p.id === selected ? { r: 10.5, gap: 17, always: true } : { r: 7, gap: 11 }),
+    first: spoke(m.p.id) && hub && m.x < hub.x ? 'left' : 'right',
+  })), ms, W);
 
   return (
-    <section id="map" className="page map-page">
-      <h2 className="page-header">{tr({ en: 'Map', sv: 'Karta' })}</h2>
+    <>
       <p className="text-block center">{tr({ en: "Where I've lived, worked and travelled. Drag to move, scroll or pinch to zoom, click a symbol.", sv: 'Där jag har bott, jobbat och rest. Dra för att flytta, scrolla eller nyp för att zooma, klicka på en symbol.' })}</p>
 
       <div className="map-controls" role="group" aria-label={tr({ en: 'Map view', sv: 'Kartvy' })}>
@@ -408,7 +455,7 @@ export default function TravelMap() {
             <button onClick={() => zoomBy(1.6)} aria-label={tr({ en: 'Zoom in', sv: 'Zooma in' })}>+</button>
             <button onClick={() => zoomBy(1 / 1.6)} aria-label={tr({ en: 'Zoom out', sv: 'Zooma ut' })}>−</button>
           </div>
-          <svg ref={svgRef} onClick={onMapClick} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr({ en: 'World map with the places Adam has lived, worked and visited', sv: 'Världskarta med platser där Adam har bott, jobbat och varit' })}>
+          <svg ref={svgRef} onClick={onMapClick} viewBox={`0 0 ${W} ${h}`} role="group" aria-label={tr({ en: 'World map with the places Adam has lived, worked and visited', sv: 'Världskarta med platser där Adam har bott, jobbat och varit' })}>
             <defs>
               <pattern id="range-hatch" patternUnits="userSpaceOnUse" width={hatch} height={hatch} patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2={hatch} className="hatch-line" strokeWidth={1.6 / t.k} />
@@ -417,10 +464,11 @@ export default function TravelMap() {
                 <line x1="0" y1="0" x2="0" y2={hatch} className="hatch-line park" strokeWidth={1.8 / t.k} />
               </pattern>
             </defs>
-            <rect width={W} height={H} className="ocean" />
-            <g transform={t.toString()}>
+            <rect width={W} height={h} className="ocean" />
+            {/* The countries are the background: a screen reader gets the places, which are buttons */}
+            <g transform={t.toString()} aria-hidden="true">
               {countries.map(c => (
-                <path key={c.id ?? c.properties.name} d={path(c)} vectorEffect="non-scaling-stroke"
+                <path key={c.properties.name} d={path(c)} vectorEffect="non-scaling-stroke"
                   className={`country ${fill.byCountry[c.properties.name] || ''}`}>
                   <title>{c.properties.name}</title>
                 </path>
@@ -482,8 +530,7 @@ export default function TravelMap() {
               )}
               {markers.map(({ p, x, y }) => {
                 const isSel = p.id === selected;
-                const label = isSel || (showLabels && (p.kind === 'lived' || p.kind === 'work'));
-                const side = spoke(p.id) && hub && x < hub.x ? 'left' : null;
+                const side = nameSide.get(p.id);
                 return (
                   <g
                     key={p.id}
@@ -499,7 +546,7 @@ export default function TravelMap() {
                     <title>{nm(p.city)}</title>
                     <circle r="13" className="hit" />
                     <Symbol kind={p.kind} heritage={p.heritage} selected={isSel} />
-                    {label && <text x={side ? (isSel ? -17 : -11) : (isSel ? 17 : 11)} y="4" textAnchor={side ? 'end' : undefined}>{nm(p.city)}</text>}
+                    {side && <text x={(isSel ? 17 : 11) * (side === 'left' ? -1 : 1)} y="4" textAnchor={side === 'left' ? 'end' : undefined}>{nm(p.city)}</text>}
                   </g>
                 );
               })}
@@ -565,6 +612,6 @@ export default function TravelMap() {
           })}
         </aside>
       </div>
-    </section>
+    </>
   );
 }
