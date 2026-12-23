@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 const dist = p => new URL(`../dist/${p}`, import.meta.url);
 const read = p => readFileSync(dist(p), 'utf8');
 const checks = {
-  'index.html': ['<html lang="en">', '<title>Adam Englund – system integrations and side projects</title>', 'hreflang="sv"', 'rel="canonical" href="https://adamenglund.eu/"', "I&#x27;m Adam Englund", 'Market Screener', 'Selected writing'],
+  'index.html': ['<html lang="en">', '<title>Adam Englund – Systems integration and data</title>', 'hreflang="sv"', 'rel="canonical" href="https://adamenglund.eu/"', "I&#x27;m Adam Englund", 'Market Screener', 'Selected writing'],
   'projects/jobbpulsen/index.html': ['<html lang="en">', 'rel="canonical" href="https://adamenglund.eu/projects/jobbpulsen/"', 'hreflang="sv" href="https://adamenglund.eu/sv/projects/jobbpulsen/"', 'data-page="case"', 'An outage taught me what not to store'],
   'sv/projects/jobbpulsen/index.html': ['<html lang="sv">', 'rel="canonical" href="https://adamenglund.eu/sv/projects/jobbpulsen/"', 'hreflang="en"', 'data-page="case"', 'Ett driftstopp lärde mig vad jag inte ska spara'],
-  'sv/index.html': ['<html lang="sv">', '<title>Adam Englund – systemintegrationer och egna projekt</title>', 'hreflang="en"', 'rel="canonical" href="https://adamenglund.eu/sv/"', 'Jag heter Adam Englund', 'Civilingenjör', 'Rapporter och uppsatser'],
+  'sv/index.html': ['<html lang="sv">', '<title>Adam Englund – Systemintegration och data</title>', 'hreflang="en"', 'rel="canonical" href="https://adamenglund.eu/sv/"', 'Jag heter Adam Englund', 'Civilingenjör', 'Rapporter och uppsatser'],
   '404.html': ['name="robots" content="noindex"', 'data-page="404"', 'Page not found', 'href="/" hrefLang="en"', 'Sidan finns inte', 'href="/sv/" hrefLang="sv"'],
 };
 for (const [file, needles] of Object.entries(checks)) {
@@ -27,6 +27,12 @@ for (const page of pages) {
 // Only the 404 page stays out of search engines, and it is nobody's canonical address.
 for (const page of pages) assert.equal(read(page).includes('noindex'), page === '404.html', `noindex on ${page}`);
 assert.ok(!/rel="(canonical|alternate)"|ld\+json/.test(read('404.html')), '404.html describes itself as a real page');
+// Search engines read the site's name from the root page, so it is there and on no other page.
+for (const page of pages) {
+  const data = [...read(page).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const names = data.filter(d => d['@type'] === 'WebSite').map(d => d.name);
+  assert.deepEqual(names, page === 'index.html' ? ['Adam Englund'] : [], `site name on ${page}`);
+}
 // What a visitor's browser loads by itself comes from this site, and the file is there. Links to other sites are fine.
 for (const file of files.filter(p => /\.(html|css)$/.test(p))) {
   const text = read(file);

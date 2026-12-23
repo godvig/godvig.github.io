@@ -15,9 +15,10 @@ import { LangProvider } from './i18n.jsx';
 
 // The browser tab's title. The build writes it into the two start pages (scripts/prerender.mjs),
 // and it follows when the visitor switches language.
+// The part after the name starts with a capital letter, because search engines sometimes show the name last.
 export const TITLE = {
-  en: 'Adam Englund – system integrations and side projects',
-  sv: 'Adam Englund – systemintegrationer och egna projekt',
+  en: 'Adam Englund – Systems integration and data',
+  sv: 'Adam Englund – Systemintegration och data',
 };
 
 export default function App({ lang = 'en' }) {

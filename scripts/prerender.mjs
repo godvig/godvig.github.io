@@ -21,7 +21,12 @@ function replaceOnce(html, from, to) {
   return html.replace(from, to);
 }
 
+// The name search engines may show above a link to the site, instead of the domain. They read it from the root page
+// only, so it is added here and not in index.html, which every other page is made from.
+const siteName = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Adam Englund', alternateName: 'adamenglund.eu', url: `${SITE}/` });
+
 let en = template.replace('<link rel="canonical"', `${alternates}\n  <link rel="canonical"`);
+en = replaceOnce(en, '</head>', `  <script type="application/ld+json">${siteName}</script>\n</head>`);
 en = en.replace(/<title>[^<]*<\/title>/, `<title>${TITLE.en}</title>`);
 en = en.replace('<div id="app"></div>', `<div id="app">${render('en')}</div>`);
 writeFileSync(file, en);
@@ -29,8 +34,8 @@ writeFileSync(file, en);
 const sv = [
   ['<html lang="en">', '<html lang="sv">'],
   [/<title>[^<]*<\/title>/, `<title>${TITLE.sv}</title>`],
-  [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Adam Englund, civilingenjör och ekonom i Göteborg. Jag arbetar med systemintegrationer och bygger verktyg som jag själv vill använda, som Släktsagan.">'],
-  [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Civilingenjör och ekonom i Göteborg. Jag arbetar med systemintegrationer och bygger verktyg som jag själv vill använda.">'],
+  [/<meta name="description" content="[^"]*">/, '<meta name="description" content="Civilingenjör och ekonom i Göteborg. Jag kopplar ihop system och gör krånglig data begriplig. Här finns min erfarenhet och mina projekt.">'],
+  [/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Civilingenjör och ekonom i Göteborg. Jag kopplar ihop system och gör krånglig data begriplig.">'],
   [`<link rel="canonical" href="${SITE}/">`, `<link rel="canonical" href="${SITE}/sv/">`],
   [`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${SITE}/sv/">\n  <meta property="og:locale" content="sv_SE">`],
   ['<div id="app"></div>', `<div id="app">${render('sv')}</div>`],
