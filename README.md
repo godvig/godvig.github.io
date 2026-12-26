@@ -41,7 +41,7 @@ src/mapNames.js        which place names the map has room for, and on which side
 src/data/places.js     every place on the map, its notes and the Swedish place names
 src/counter.js         anonymous visit counting: what is sent, and when nothing is
 public/fonts/          Nunito Sans, served from the site; the fonts shown until it has loaded are set up in src/styles.css
-scripts/prerender.mjs  renders the start pages, the case studies and 404.html to static HTML after the build
+scripts/prerender.mjs  renders the start pages, the case studies and 404.html to static HTML after the build, and gives / the site name for search engines
 scripts/check-build.mjs  smoke test of the built pages
 ```
 
@@ -51,7 +51,7 @@ To edit content: texts live next to the component that shows them, as `{ en, sv 
 
 ## Tests
 
-`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent) and for the place names on the map (never on top of each other), then checks the built site: both languages are prerendered, with the right title, `lang`, canonical and `hreflang` tags and key content in each, only the 404 page is kept out of search engines, and no page loads anything from another site. It runs in CI on every pull request and before every deploy, so a broken build never goes live.
+`npm test` first runs the unit tests for the visit counter (what it sends and when it stays silent) and for the place names on the map (never on top of each other), then checks the built site: both languages are prerendered, with the right title, `lang`, canonical and `hreflang` tags and key content in each, only the 404 page is kept out of search engines, only the root page carries the site name, and no page loads anything from another site. It runs in CI on every pull request and before every deploy, so a broken build never goes live.
 
 ## License
 
