@@ -12,8 +12,8 @@ const featured = [
     code: 'https://github.com/godvig/family-saga',
     img: 'slaktsagan',
     text: {
-      en: 'Build your family history together: family tree, fan chart, sources, timeline and map, made for sharing and working on with relatives. Runs in the browser with no account, so try the example or your own family.',
-      sv: 'Bygg släktens historia tillsammans: släktträd, antavla, källor, tidslinje och karta, gjort för att delas och fyllas på med släktingar. Körs i webbläsaren utan konto, så testa exemplet eller din egen släkt.',
+      en: 'Many genealogy programs need a subscription or make sharing hard. Släktsagan opens straight in the browser, and relatives can read and add to the same tree.',
+      sv: 'Många släktforskningsprogram kräver abonnemang eller gör det krångligt att dela. Släktsagan öppnas direkt i webbläsaren, och släktingar kan läsa och fylla på samma träd.',
     },
     status: 'Live',
   },
@@ -23,8 +23,8 @@ const featured = [
     code: 'https://github.com/godvig/shadowbook',
     img: 'shadowbook',
     text: {
-      en: 'Chess prep: spar against a bot that opens like any chess.com or Lichess player. In the Library you train your own openings, from your games or a Lichess study. Each move comes back just before you would forget it. Free, in the browser, no account.',
-      sv: 'Schackförberedelser: träna mot en bot som öppnar som valfri spelare på chess.com eller Lichess. I Library övar du dina egna öppningar, från egna partier eller en Lichess-studie. Varje drag kommer tillbaka precis innan du hinner glömma det. Gratis, i webbläsaren, utan konto.',
+      en: 'Enter a chess.com or Lichess username and play a bot that opens like that player. You can also train your own openings. Free, in the browser, no account needed.',
+      sv: 'Skriv in ett användarnamn från chess.com eller Lichess och möt en bot som öppnar som den spelaren. Du kan också öva in dina egna öppningar. Gratis, i webbläsaren, utan konto.',
     },
     status: 'Live',
   },
@@ -34,8 +34,8 @@ const featured = [
     study: 'jobbpulsen',
     img: 'jobbpulsen',
     text: {
-      en: 'Counts every job ad in Platsbanken, the Swedish Public Employment Service\u2019s job board, each day and keeps the history. See where jobs are growing or shrinking, per municipality and occupation, on an election-style map.',
-      sv: 'Räknar alla lediga jobb i Arbetsförmedlingens Platsbanken varje dag och sparar historiken. Se var jobben blir fler eller färre, per kommun och yrkesområde, på en karta i valkartestil.',
+      en: 'Reads the Swedish Public Employment Service\u2019s open data several times a day, counts around 45,000 job ads and keeps daily figures for every municipality and occupation. Contact details in the ads are never stored.',
+      sv: 'Hämtar Arbetsförmedlingens öppna data flera gånger om dagen, räknar runt 45\u00a0000 annonser och sparar siffror per dag för varje kommun och yrkesområde. Kontaktuppgifter i annonserna sparas aldrig.',
     },
     status: 'Live',
   },
@@ -44,8 +44,8 @@ const featured = [
     app: 'https://vadblirkvar.se/',
     img: 'vadblirkvar',
     text: {
-      en: 'A calculator for Swedish sole traders: what is left after tax and fees. Every row shows its formula, inputs and source, and the calculation engine is checked line by line against the Swedish Tax Agency\u2019s own service.',
-      sv: 'En kalkylator för enskild firma: vad blir kvar efter skatt och avgifter. Varje rad visar formel, insatta siffror och källa, och räknemotorn är kontrollerad rad för rad mot Skatteverkets egen tjänst.',
+      en: 'Many tax calculators only give you a number. This one, for Swedish sole traders, shows the whole calculation, with a formula, amounts and a source on every row. The engine is checked against the Swedish Tax Agency\u2019s own service.',
+      sv: 'Många skattekalkylatorer ger bara en siffra. Den här, för enskild firma, visar hela uträkningen med formel, belopp och källa på varje rad. Räknemotorn är kontrollerad mot Skatteverkets egen tjänst.',
     },
     status: 'Live',
   },
@@ -57,8 +57,8 @@ const more = [
     app: 'https://screener.godvig.com/',
     code: 'https://github.com/godvig/market-screener',
     text: {
-      en: 'Watchlists with scorecards and candlestick charts. The demo runs on made-up prices.',
-      sv: 'Bevakningslistor med poängkort och kursgrafer. Demon går på påhittade kurser.',
+      en: 'Collects prices and key figures from several sources and scores them by your own rules. Everything stays on your own computer. The demo runs on made-up prices.',
+      sv: 'Samlar kurser och nyckeltal från flera källor och räknar poäng efter dina egna regler. Allt sparas på din egen dator. Demon går på påhittade kurser.',
     },
     status: 'Demo',
   },
@@ -66,8 +66,8 @@ const more = [
     name: { en: 'Hoard: size on disk for SteamOS', sv: 'Hoard: spelstorlek för SteamOS' },
     code: 'https://github.com/godvig/decky-hoard',
     text: {
-      en: 'A Decky Loader plugin that shows how much space each game really takes, mods and non-Steam games included.',
-      sv: 'Ett Decky Loader-plugin som visar hur mycket plats varje spel verkligen tar, moddar och spel utanför Steam inräknade.',
+      en: 'A Decky Loader plugin that traces each shortcut to the right folder, measures it and shows the size of the game and its mods separately.',
+      sv: 'Ett plugin till Decky Loader som spårar varje genväg till rätt mapp, mäter den och visar spelets och moddarnas storlek var för sig.',
     },
     status: 'Beta',
   },
@@ -78,7 +78,7 @@ function Card({ p, t, lang }) {
     <article className="project">
       {p.img && (
         <a className="project-shot" href={p.app || p.code} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-          <img src={`/img/projects/${p.img}.webp`} alt="" width="800" height="500" loading="lazy" />
+          <img src={`/img/projects/${p.img}.webp`} alt="" width="1000" height="625" loading="lazy" />
         </a>
       )}
       <h3>{p.app ? <a href={p.app}>{t(p.name)}</a> : t(p.name)}</h3>

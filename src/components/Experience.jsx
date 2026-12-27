@@ -7,8 +7,8 @@ const jobs = [
     when: { en: '2022 – now', sv: '2022 – idag' }, role: { en: 'Application Specialist', sv: 'Applikationsspecialist' }, org: 'Centiro', place: 'Borås',
     logo: 'centiro', url: 'https://www.centiro.com/',
     text: {
-      en: 'Integrate customers\' warehouse management systems, mostly SAP and Manhattan, with Centiro\'s TMS. Customers include Zalando and other global fashion, sportswear and luxury brands. Client contact, testing, project management and development in C#/.NET, from customer feedback to production deploy. Led a six-month product trial for a major fashion brand one month into the job.',
-      sv: 'Integrerar kunders lagersystem, främst SAP och Manhattan, med Centiros TMS. Bland kunderna finns Zalando och andra globala mode-, sport- och lyxvarumärken. Kundkontakt, test, projektledning och utveckling i C#/.NET, från kundens feedback till driftsättning. Ledde ett sex månader långt produkttest för ett stort modevarumärke redan efter en månad på jobbet.',
+      en: 'Integrate customers\' warehouse management systems (SAP/Manhattan) with Centiro\'s TMS. Customers include Zalando and other global fashion, sportswear and luxury brands. Client contact, testing, project management and development (C#/.NET), from customer feedback to production deploy. Led a six-month product trial for a major fashion brand one month into the job.',
+      sv: 'Integrerar kunders lagersystem (SAP/Manhattan) med Centiros TMS. Bland kunderna finns Zalando och andra globala mode-, sport- och lyxvarumärken. Kundkontakt, test, projektledning och utveckling (C#/.NET), från kundens feedback till driftsättning. Ledde ett sex månader långt produkttest för ett stort modevarumärke redan efter en månad på jobbet.',
     },
   },
   {
